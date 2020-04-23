@@ -3,7 +3,6 @@ Za dodavanje ovih zona morate urediti dvije datoteke.
 U /etc/bind/named.conf.local morate dodati
 
 <pre><code>
-<pre><code>
 zone "rpz-whitelist" IN {
         type master;
         file "/etc/bind/master/db.rpz.whitelist";
