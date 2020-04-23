@@ -1,0 +1,44 @@
+Za dodavanje ovih zona morate urediti dvije datoteke.
+
+U /etc/bind/named.conf.local morate dodati
+
+<pre><code>
+<pre><code>
+zone "rpz-whitelist" IN {
+        type master;
+        file "/etc/bind/master/db.rpz.whitelist";
+        allow-query { none; };
+        allow-update { none; };
+        zone-statistics yes;
+        };
+zone "rpz-blacklist" IN {
+        type master;
+        file "/etc/bind/master/db.rpz.blacklist";
+        allow-query { none; };
+        zone-statistics yes;
+        };
+zone "rpz-safenet" IN {
+        type master;
+        file "/etc/bind/master/db.rpz.safenet";
+        allow-update { none; };
+        zone-statistics yes;
+        };
+zone "sinkhole." IN {
+        type master;
+        file "/etc/bind/master/db.sinkhole";
+        allow-transfer { none; };
+        allow-query { any; };
+        zone-statistics yes;
+        };
+</code></pre>
+
+
+A u named.conf.options
+
+<pre><code>
+response-policy {
+         zone "rpz-whitelist" policy passthru;
+         zone "rpz-blacklist";
+         zone "rpz-safenet";
+       };
+</code></pre>
